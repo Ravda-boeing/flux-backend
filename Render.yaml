@@ -1,0 +1,33 @@
+# Render Blueprint — optional, but lets you spin this service up (or
+# recreate it) from render.yaml instead of clicking through the dashboard
+# every time. Push this at the repo root (or point Render's "Root Directory"
+# setting at wherever server.py lives) and use "New +" -> "Blueprint" in Render.
+#
+# Env vars marked sync: false must be entered manually in the Render
+# dashboard after the service is created — never commit real values here.
+
+services:
+  - type: web
+    name: flux-backend
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server:asgi_app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/flux/health
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: FLUX_PROVIDER
+        value: gemini
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: FLUX_MODEL_GEMINI
+        value: gemini-3.5-flash
+      - key: FLUX_GEMINI_THINKING_LEVEL
+        value: MEDIUM
+      - key: FLUX_CORS_ORIGINS
+        value: https://sinkos.net,https://ravda-boeing.github.io
+      - key: FLASK_DEBUG
+        value: "false"
