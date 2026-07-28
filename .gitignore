@@ -1,0 +1,21 @@
+# Secrets — never commit these. Real values live in Render's dashboard
+# env vars, or your local $env: session.
+.env
+.env.*
+*.pem
+*.key
+
+# Local SQLite leftover from before the Supabase migration — if this file
+# still exists on your machine, it's stale and shouldn't be pushed.
+flux.db
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editor/OS cruft
+.vscode/
+.DS_Store
+Thumbs.db
